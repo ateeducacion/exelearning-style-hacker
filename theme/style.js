@@ -693,13 +693,13 @@ var eXeHackerStyle = {
                 $("body").removeClass("search-open");
                 $("#searchToggler").attr("aria-pressed", "false");
             }
-            if (e.key === "ArrowRight") {
-                var next = document.querySelector("a.nav-button-right");
-                if (next && next.getAttribute("href")) window.location.href = next.getAttribute("href");
-            }
-            if (e.key === "ArrowLeft") {
-                var prev = document.querySelector("a.nav-button-left");
-                if (prev && prev.getAttribute("href")) window.location.href = prev.getAttribute("href");
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+                var side = e.key === "ArrowRight" ? "right" : "left";
+                var link = document.querySelector("a.nav-button-" + side + "[href]");
+                if (link) {
+                    e.preventDefault();
+                    link.click();
+                }
             }
         });
     }
