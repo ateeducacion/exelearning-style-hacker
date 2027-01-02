@@ -1,5 +1,5 @@
 /* "Edit with eXeLearning" link of the published example. Not part of the style:
-   the pipeline in AGENTS.md §6 adds it to the example's HTML only, so exported resources never carry it. */
+   the pipeline in AGENTS.md, "Regenerate the example", adds it to the example's HTML only, so exported resources never carry it. */
 (function () {
     if (document.querySelector('.exe-open-exelearning')) return;
     var style = document.createElement('style');
